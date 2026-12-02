@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAMEN — Video Downloader</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#090d18;--panel:#111827;--panel2:#151f32;--line:rgba(255,255,255,.09);--muted:#91a0b8;--text:#f7f9ff;--purple:#7657ff;--cyan:#39d6ce}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 0%,#27205b 0,transparent 38%),radial-gradient(ellipse at 5% 80%,#123b4b 0,transparent 35%),var(--bg);color:var(--text);font-family:'Cairo',Tahoma,sans-serif;padding:32px 18px}
+.wrap{max-width:1080px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}.brand{display:flex;align-items:center;gap:13px}.logo{width:52px;height:52px;border-radius:17px;background:linear-gradient(140deg,#8d6bff,#5235d9);display:grid;place-items:center;box-shadow:0 10px 35px #6548ff55;font-size:27px;font-weight:900}.brand h1{font-size:25px;letter-spacing:2px;margin:0}.brand p{margin:0;color:var(--muted);font-size:12px}.status{border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:#b8c5d9;font-size:12px;background:#ffffff08}
+.hero{text-align:center;margin:35px auto 28px;max-width:700px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1px}.hero h2{font-size:clamp(28px,5vw,45px);line-height:1.35;margin:10px 0}.hero h2 span{background:linear-gradient(90deg,#a99aff,#49ddd4);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);margin:0;font-size:15px}
+.main{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:stretch}.card{background:linear-gradient(145deg,#182237ed,#101827ed);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 22px 65px #0004;backdrop-filter:blur(12px)}.card h3{font-size:18px;margin:0 0 8px}.sub{color:var(--muted);font-size:13px;margin:0 0 22px}
+.platforms{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}.platform{border:1px solid var(--line);border-radius:14px;background:#ffffff08;color:#e8edfa;padding:13px 10px;font:700 14px 'Cairo';cursor:pointer;transition:.2s}.platform.active{border-color:#8c75ff;background:#7257ff22;box-shadow:inset 0 0 0 1px #8c75ff33}.platform:hover{transform:translateY(-2px)}
+.field{display:flex;gap:10px;align-items:center;border:1px solid #35425a;background:#0b1220;border-radius:15px;padding:6px 8px 6px 15px}.field input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:white;font:14px 'Cairo';padding:10px}.field input::placeholder{color:#71809a}.paste{border:0;border-radius:10px;background:#26344c;color:#dce6f8;padding:9px 13px;font:600 12px 'Cairo';cursor:pointer}
+.download{width:100%;border:0;border-radius:15px;margin-top:14px;padding:15px;background:linear-gradient(100deg,#795bff,#5a42d8);color:white;font:800 16px 'Cairo';cursor:pointer;box-shadow:0 12px 30px #684bff44;transition:.2s}.download:hover{filter:brightness(1.12);transform:translateY(-1px)}.hint{color:#8290a8;font-size:11px;margin:13px 2px 0}
+.preview{display:flex;flex-direction:column;justify-content:space-between}.preview-art{min-height:180px;border-radius:17px;background:linear-gradient(135deg,#202d4d,#30236a 55%,#126a70);display:grid;place-items:center;position:relative;overflow:hidden}.preview-art:before,.preview-art:after{content:"";position:absolute;border:1px solid #ffffff18;border-radius:50%;width:220px;height:220px}.preview-art:after{width:310px;height:310px}.play{width:62px;height:62px;border-radius:50%;background:#ffffff20;border:1px solid #ffffff55;display:grid;place-items:center;font-size:24px;z-index:1;backdrop-filter:blur(8px)}.preview-label{position:absolute;bottom:14px;right:16px;color:#d8e3f7;font-size:12px}.meta{display:flex;justify-content:space-between;align-items:center;margin-top:17px}.meta strong{font-size:14px}.meta span{color:var(--muted);font-size:12px}.quality{display:flex;gap:8px;margin-top:14px}.chip{background:#ffffff0b;border:1px solid var(--line);padding:7px 12px;border-radius:9px;color:#b9c7dc;font-size:11px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.feature{border:1px solid var(--line);background:#ffffff06;border-radius:16px;padding:15px}.feature b{display:block;font-size:13px;margin:5px 0}.feature span{color:var(--muted);font-size:11px}.ico{font-size:20px}
+footer{display:flex;justify-content:space-between;gap:12px;color:#71809a;font-size:11px;margin:25px 4px 0}
+@media(max-width:760px){body{padding:20px 13px}.main{grid-template-columns:1fr}.hero{margin:28px auto 22px}.card{padding:20px}.features{grid-template-columns:1fr}.top{margin-bottom:20px}.status{font-size:10px;padding:7px 10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><div class="logo">R</div><div><h1>RAMEN</h1><p>SMART VIDEO DOWNLOADER</p></div></div>
+  <div class="status">● واجهة تجريبية</div>
+</header>
+<section class="hero">
+  <div class="eyebrow">سريع • بسيط • أنيق</div>
+  <h2>حمّل فيديوهاتك <span>بكل سهولة</span></h2>
+  <p>ضع رابط الفيديو واختر المنصة، ثم ابدأ التحميل من مكان واحد.</p>
+</section>
+<main class="main">
+  <section class="card">
+    <h3>ابدأ التحميل</h3><p class="sub">اختر مصدر الفيديو والصق الرابط بالأسفل</p>
+    <div class="platforms">
+      <button class="platform active" type="button" data-platform="Instagram">◎ Instagram</button>
+      <button class="platform" type="button" data-platform="Facebook">f Facebook</button>
+    </div>
+    <div class="field"><input id="url" type="url" placeholder="الصق رابط الفيديو هنا..." aria-label="رابط الفيديو"><button class="paste" id="paste" type="button">لصق</button></div>
+    <button class="download" id="download" type="button">↓ &nbsp; فحص الرابط</button>
+    <p class="hint" id="message">يدعم التصميم الروابط من إنستغرام وفيسبوك. ربط التحميل الفعلي يحتاج إلى خادم خلفي.</p>
+  </section>
+  <section class="card preview">
+    <div><h3>معاينة الفيديو</h3><p class="sub">ستظهر تفاصيل الفيديو بعد ربط خدمة التحميل</p></div>
+    <div class="preview-art"><div class="play">▶</div><div class="preview-label">RAMEN PREVIEW</div></div>
+    <div class="meta"><strong>جاهز لاستقبال الرابط</strong><span>MP4 • HD</span></div>
+    <div class="quality"><div class="chip">جودة عالية</div><div class="chip">حفظ بالجهاز</div><div class="chip">واجهة عربية</div></div>
+  </section>
+</main>
+<section class="features">
+  <div class="feature"><div class="ico">⚡</div><b>واجهة سريعة</b><span>خطوات واضحة بدون تعقيد</span></div>
+  <div class="feature"><div class="ico">🔒</div><b>تصميم بسيط</b><span>تجربة مرتبة وسهلة الاستخدام</span></div>
+  <div class="feature"><div class="ico">📱</div><b>متوافق مع الهاتف</b><span>يتكيف مع الشاشات الصغيرة والكبيرة</span></div>
+</section>
+<footer><span>© RAMEN</span><span>تصميم واجهة تجريبية — HTML & CSS</span></footer>
+</div>
+<script>
+let platform='Instagram';
+document.querySelectorAll('.platform').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.platform').forEach(x=>x.classList.remove('active'));
+  btn.classList.add('active'); platform=btn.dataset.platform;
+  document.getElementById('message').textContent='تم اختيار '+platform+' — الصق رابط الفيديو للمتابعة.';
+}));
+document.getElementById('paste').addEventListener('click',async()=>{
+  const input=document.getElementById('url');
+  try{input.value=await navigator.clipboard.readText();document.getElementById('message').textContent='تم لصق الرابط.'}
+  catch(e){input.focus();document.getElementById('message').textContent='الصق الرابط داخل الحقل باستخدام Ctrl + V.'}
+});
+document.getElementById('download').addEventListener('click',()=>{
+  const value=document.getElementById('url').value.trim();
+  const msg=document.getElementById('message');
+  if(!value){msg.textContent='يرجى لصق رابط الفيديو أولاً.';return}
+  try{const u=new URL(value);if(!['http:','https:'].includes(u.protocol))throw 0;msg.textContent='الرابط مُدخل بشكل صحيح مبدئياً. يلزم ربط خادم التحميل لتنزيل الفيديو فعلياً.'}
+  catch(e){msg.textContent='الرابط غير صحيح. تأكد من نسخه كاملاً.'}
+});
+</script>
+</body></html>
